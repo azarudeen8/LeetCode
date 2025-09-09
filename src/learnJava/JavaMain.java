@@ -1,32 +1,101 @@
 package learnJava;
 
 import java.util.Arrays;
-
+import java.util.Map;
 
 public class JavaMain {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		JavaMain jm = new JavaMain();
+		/*
+		 * int[] a = {1,2}; int[] b = { 7, 4 };
+		 * System.out.println(Arrays.toString(jm.orderArray(jm.addTwoArray(a,b))));
+		 * 
+		 * System.out.println(jm.findMedianInArray(jm.orderArray(jm.addTwoArray(a,b))));
+		 * 
+		 * int[] c = {3,4,5,6};
+		 * 
+		 * jm.TwoSum(c, 10);
+		 */
 
-		int[] a = { 1, 5 };
-		 int[] b = { 7, 4 };
-		System.out.println(Arrays.toString(jm.orderArray(jm.addTwoArray(a,b))));
-	
-		System.out.println(jm.findMedianInArray(jm.orderArray(jm.addTwoArray(a,b))));
+		/*
+		 * int[] aa = { 1, 0, 2, 0, 4, 0, 0, 5, 0, 6 };
+		 * 
+		 * jm.ArrayseparateZero(aa);
+		 */
+		String s = "XXIV";
+		jm.romanToInt(s);
 		
+		//System.out.println(jm.PalindromeNumber(121));
+
+	}
+
+	private int romanToInt(String s) {
+		// TODO Auto-generated method stub
+		
+		Map<Character,Integer> map =  Map.of(
+				'I',1,'V',5,'X',10,'L',50,'C',100,'D',500,'M',1000
+				);
+		
+		int o = 0;
+		for(int i = 0; i<s.length();i++) {
+			int currt = map.get(s.charAt(i));
+			int result = (currt>map.get(s.charAt(i+1)))? + currt :  - currt;
+			System.out.println(result);
+			
+		}
+		
+		
+		return 1;
+		
+	}
+
+	private void ArrayseparateZero(int[] aa) {
+		// TODO Auto-generated method stub
+
+		int n = aa.length;
+
+		for (int j = 0; j < n; j++) {
+			for (int i = 0; i < n - 1; i++) {
+				if (aa[i] == 0) {
+					int temp = aa[i];
+					aa[i] = aa[i + 1];
+					aa[i + 1] = temp;
+				}
+
+			}
+		}
+		System.out.println(Arrays.toString(aa));
+	}
 	
+	
+	
+
+	private boolean PalindromeNumber(int x) {
+		// TODO Auto-generated method stub
+
+		String s = String.valueOf(x);
+
+		int n = s.length();
+
+		for (int i = 0; i < n; i++) {
+			if (s.charAt(i) != s.charAt(n - 1 - i))
+				return false;
+		}
+
+		return true;
 	}
 
 	private double findMedianInArray(int[] orderArray) {
 		// TODO Auto-generated method stub
 		double median;
 		if (orderArray.length % 2 == 0) {
-		    // Even number of elements — take average of middle two
-		    median = (orderArray[orderArray.length/2 - 1] + orderArray[orderArray.length/2]) / 2.0;
+
+			median = (orderArray[orderArray.length / 2 - 1] + orderArray[orderArray.length / 2]) / 2.0;
 		} else {
-		    // Odd number of elements — take the middle one
-		    median = orderArray[orderArray.length/2];
+
+			median = orderArray[orderArray.length / 2];
 		}
 
 		return median;
@@ -39,11 +108,11 @@ public class JavaMain {
 		for (int i = 0; i < twoArray.length - 1; i++) {
 			for (int j = i + 1; j < twoArray.length; j++) {
 				if (twoArray[i] > twoArray[j]) {
-					
+
 					int temp = twoArray[i];
 					twoArray[i] = twoArray[j];
 					twoArray[j] = temp;
-					
+
 				}
 			}
 		}
@@ -52,11 +121,11 @@ public class JavaMain {
 		for (int i = 0; i < twoArray.length - 1; i++) {
 			for (int j = 0; j < twoArray.length - i - 1; j++) {
 				if (twoArray[j] > twoArray[j + 1]) {
-					
+
 					int temp = twoArray[j];
 					twoArray[j] = twoArray[j + 1];
 					twoArray[j + 1] = temp;
-					
+
 				}
 			}
 		}
@@ -65,9 +134,8 @@ public class JavaMain {
 
 	}
 
-	private int[] addTwoArray(int[] a,int[] b) {
+	private int[] addTwoArray(int[] a, int[] b) {
 		// TODO Auto-generated method stub
-
 
 		int[] ab = new int[a.length + b.length];
 
@@ -83,8 +151,25 @@ public class JavaMain {
 		return ab;
 
 	}
-	
-	
-	
+
+	private int[] TwoSum(int[] a, int b) {
+		// TODO Auto-generated method stub
+
+		System.out.println(Arrays.toString(a) + b);
+
+		for (int i = 0; i < a.length; i++) {
+			for (int j = 1 + i; j < a.length; j++) {
+				System.out.println(a[i] + " " + a[j]);
+				if ((a[i] + a[j]) == b) {
+					System.out.println("answer is " + i + " " + j);
+					return new int[] { i, j };
+
+				}
+			}
+		}
+
+		return new int[] {};
+
+	}
 
 }
