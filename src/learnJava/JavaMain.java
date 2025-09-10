@@ -11,12 +11,11 @@ public class JavaMain {
 		/*
 		 * int[] a = {1,2}; int[] b = { 7, 4 };
 		 * System.out.println(Arrays.toString(jm.orderArray(jm.addTwoArray(a,b))));
-		 * 
 		 * System.out.println(jm.findMedianInArray(jm.orderArray(jm.addTwoArray(a,b))));
-		 * 
-		 * int[] c = {3,4,5,6};
-		 * 
-		 * jm.TwoSum(c, 10);
+		 */
+
+		/*
+		 * int[] c = {3,4,5,6}; jm.TwoSum(c, 10);
 		 */
 
 		/*
@@ -24,31 +23,37 @@ public class JavaMain {
 		 * 
 		 * jm.ArrayseparateZero(aa);
 		 */
-		String s = "XXIV";
-		jm.romanToInt(s);
-		
-		//System.out.println(jm.PalindromeNumber(121));
+
+		/*
+		 * String s = "III"; jm.romanToInt(s);
+		 */
+
+		// System.out.println(jm.PalindromeNumber(121));
+		String[] args1 = { "flower", "flow", "flight" };
+		jm.longestCommonPrefix(args1);
 
 	}
 
 	private int romanToInt(String s) {
 		// TODO Auto-generated method stub
-		
-		Map<Character,Integer> map =  Map.of(
-				'I',1,'V',5,'X',10,'L',50,'C',100,'D',500,'M',1000
-				);
-		
-		int o = 0;
-		for(int i = 0; i<s.length();i++) {
+
+		Map<Character, Integer> map = Map.of('I', 1, 'V', 5, 'X', 10, 'L', 50, 'C', 100, 'D', 500, 'M', 1000);
+
+		;
+
+		int result = 0;
+		for (int i = 0; i < s.length(); i++) {
 			int currt = map.get(s.charAt(i));
-			int result = (currt>map.get(s.charAt(i+1)))? + currt :  - currt;
+
+			int next = (i == s.length() - 1) ? 0 : map.get(s.charAt(i + 1));
+
+			result += (currt >= next) ? currt : -currt;
 			System.out.println(result);
-			
+
 		}
-		
-		
+
 		return 1;
-		
+
 	}
 
 	private void ArrayseparateZero(int[] aa) {
@@ -68,9 +73,6 @@ public class JavaMain {
 		}
 		System.out.println(Arrays.toString(aa));
 	}
-	
-	
-	
 
 	private boolean PalindromeNumber(int x) {
 		// TODO Auto-generated method stub
@@ -172,4 +174,31 @@ public class JavaMain {
 
 	}
 
-}
+	public String longestCommonPrefix(String[] strs) {
+
+		String s = strs[0];;
+		for (int i = 0; i < strs.length; i++) {
+			
+			if (i != 0) {
+				int j;
+				for (j = 0; j < s.length() && j < strs[i].length(); j++) {
+
+					if(s.charAt(j)!=strs[i].charAt(j)) {
+					
+						break;
+
+						
+					}
+
+				}	
+				s = s.substring(0,j);
+				if(s.isEmpty()) return "";  
+			}
+		
+
+		
+	}
+		System.out.println(s);
+		return s;
+	}
+	}
